@@ -1,0 +1,157 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+
+
+:root {
+  --radius: 0.75rem;
+  --background: #07070d;
+  --foreground: #ececf5;
+  --card: #12121f;
+  --card-foreground: #ececf5;
+  --popover: #12121f;
+  --popover-foreground: #ececf5;
+  --primary: #7c5cff;
+  --primary-foreground: #ffffff;
+  --secondary: #1a1a2c;
+  --secondary-foreground: #ececf5;
+  --muted: #1a1a2c;
+  --muted-foreground: #9494b0;
+  --accent: #25253b;
+  --accent-foreground: #ececf5;
+  --destructive: #ef4444;
+  --border: #2a2a42;
+  --input: #2a2a42;
+  --ring: #7c5cff;
+}
+
+@theme inline {
+  /* --font-display: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif; */
+  --font-display: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
+--font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink-950: #07070d;
+  --color-ink-900: #0c0c16;
+  --color-ink-800: #12121f;
+  --color-ink-700: #1a1a2c;
+  --color-ink-600: #25253b;
+  --color-line: #2a2a42;
+
+  --color-brand-300: #b3a1ff;
+  --color-brand-400: #9a82ff;
+  --color-brand-500: #7c5cff;
+  --color-brand-600: #6944f0;
+
+  --color-lime-400: #c8f535;
+  --color-lime-500: #b5e41c;
+
+  --color-soft: #9494b0;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--color-brand-500);
+    color: white;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .section {
+    @apply py-20 sm:py-24;
+  }
+
+  .heading-xl {
+    @apply font-display text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl;
+  }
+
+  .heading-lg {
+    @apply font-display text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-brand-500/30 bg-brand-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-brand-300;
+  }
+
+  .btn-primary {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-brand-500 px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_30px_-8px_rgba(124,92,255,0.8)] transition-all duration-200 hover:bg-brand-600 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-lime {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-lime-400 px-5 py-2.5 text-sm font-semibold text-ink-950 shadow-[0_8px_30px_-8px_rgba(200,245,53,0.6)] transition-all duration-200 hover:bg-lime-500 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-ghost {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-line bg-ink-800/60 px-5 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:border-brand-500/60 hover:bg-ink-700 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .card {
+    @apply rounded-2xl border border-line bg-ink-800/70 backdrop-blur;
+  }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(124, 92, 255, 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(124, 92, 255, 0.07) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+.text-muted {
+  color: #9494b0;
+}
