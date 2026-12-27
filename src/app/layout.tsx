@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Toaster } from "react-hot-toast";
 import { CartProvider } from "@/context/CartContext";
+import { WishlistProvider } from "@/context/WishlistContext";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/space-grotesk";
-import { WishlistProvider } from "@/context/WishlistContext";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -20,7 +20,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <body>
-        <CartProvider>{children}</CartProvider>
+        <CartProvider>
+          <WishlistProvider>{children}</WishlistProvider>
+        </CartProvider>
         <Toaster
           position="top-right"
           toastOptions={{
@@ -31,9 +33,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             },
           }}
         />
-        <CartProvider>
-  <WishlistProvider>{children}</WishlistProvider>
-</CartProvider>
       </body>
     </html>
   );
