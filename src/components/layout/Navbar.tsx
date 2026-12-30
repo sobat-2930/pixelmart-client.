@@ -10,6 +10,7 @@ import Logo from "./Logo";
 import { authClient } from "@/lib/auth-client";
 import { useCart } from "@/context/CartContext";
 import type { Role } from "@/types";
+import { clearAuthToken } from "@/lib/auth-fetch";
 
 const links = [
   { href: "/", label: "Home" },
@@ -30,6 +31,7 @@ export default function Navbar() {
 
   const handleLogout = async () => {
     await authClient.signOut();
+        clearAuthToken();
     toast.success("Logged out successfully");
     setMenu(false);
     setOpen(false);

@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Toaster } from "react-hot-toast";
 import { CartProvider } from "@/context/CartContext";
 import { WishlistProvider } from "@/context/WishlistContext";
+import RouteProgress from "@/components/layout/RouteProgress";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/space-grotesk";
 import "./globals.css";
@@ -20,6 +21,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <body>
+        <RouteProgress />
         <CartProvider>
           <WishlistProvider>{children}</WishlistProvider>
         </CartProvider>

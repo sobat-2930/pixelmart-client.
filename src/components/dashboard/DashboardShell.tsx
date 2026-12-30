@@ -3,12 +3,14 @@
 import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { motion } from "motion/react";
 import { Home, LogOut, Menu, ShieldBan } from "lucide-react";
 import toast from "react-hot-toast";
 import Logo from "@/components/layout/Logo";
 import PageLoader from "@/components/shared/PageLoader";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { authClient } from "@/lib/auth-client";
+import { clearAuthToken } from "@/lib/auth-fetch";
 import { NAV_BY_ROLE, findActiveItem, isRole, type NavItem } from "@/lib/dashboard-nav";
 import type { Role } from "@/types";
 
@@ -17,11 +19,12 @@ interface SidebarProps {
   activeHref?: string;
   role: Role;
   userName: string;
+  pillId: string;
   onNavigate: () => void;
   onLogout: () => void;
 }
 
-function SidebarContent({ items, activeHref, role, userName, onNavigate, onLogout }: SidebarProps) {
+function SidebarContent({ items, activeHref, role, userName, pillId, onNavigate, onLogout }: SidebarProps) {
   return (
     <div className="flex h-full flex-col">
       <div className="flex h-[72px] shrink-0 items-center border-b border-line px-5">
@@ -42,13 +45,19 @@ function SidebarContent({ items, activeHref, role, userName, onNavigate, onLogou
               key={href}
               href={href}
               onClick={onNavigate}
-              className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition ${
-                active
-                  ? "bg-brand-500 text-white shadow-[0_8px_24px_-10px_rgba(124,92,255,0.9)]"
-                  : "text-soft hover:bg-ink-700 hover:text-white"
+              className={`relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${
+                active ? "text-white" : "text-soft hover:bg-ink-700 hover:text-white"
               }`}
             >
-              <Icon size={18} /> {label}
+              {active && (
+                <motion.span
+                  layoutId={pillId}
+                  transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                  className="absolute inset-0 rounded-xl bg-brand-500 shadow-[0_8px_24px_-10px_rgba(124,92,255,0.9)]"
+                />
+              )}
+              <Icon size={18} className="relative" />
+              <span className="relative">{label}</span>
             </Link>
           );
         })}
@@ -98,6 +107,7 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
 
   const handleLogout = async () => {
     await authClient.signOut();
+    clearAuthToken();
     toast.success("Logged out successfully");
     router.push("/");
     router.refresh();
@@ -126,7 +136,7 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
   const items = NAV_BY_ROLE[role];
   const active = findActiveItem(items, pathname);
 
-  const sidebarProps: SidebarProps = {
+  const base = {
     items,
     activeHref: active?.href,
     role,
@@ -138,13 +148,13 @@ export default function DashboardShell({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen bg-ink-950">
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 border-r border-line bg-ink-900 lg:block">
-        <SidebarContent {...sidebarProps} />
+        <SidebarContent {...base} pillId="sidebar-pill-desktop" />
       </aside>
 
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetContent side="left" aria-describedby={undefined} className="w-72 border-line bg-ink-900 p-0">
           <SheetTitle className="sr-only">Dashboard navigation</SheetTitle>
-          <SidebarContent {...sidebarProps} />
+          <SidebarContent {...base} pillId="sidebar-pill-mobile" />
         </SheetContent>
       </Sheet>
 

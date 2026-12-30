@@ -61,7 +61,7 @@ export default function Hero() {
             transition={{ delay: 0.1 }}
             className="mt-6 font-display text-5xl font-bold leading-[1.05] tracking-tight text-white sm:text-6xl"
           >
-            Discover <span className="text-lime-400">pixel-perfect</span> assets made by creators.
+            Discover <span className="text-gradient">pixel-perfect</span> assets made by creators.
           </motion.h1>
 
           <motion.p
@@ -141,7 +141,7 @@ export default function Hero() {
               <div key={i} className="flex gap-10">
                 {marqueeItems.map((t) => (
                   <span key={`${i}-${t}`} className="flex items-center gap-10">
-                    {t} <span className="text-lime-400">&#10022;</span>
+                    {t} <span className="text-lime-400">✦</span>
                   </span>
                 ))}
               </div>

@@ -16,7 +16,7 @@ export default function ProductCard({ product }: { product: Product }) {
     <motion.article
       whileHover={{ y: -6 }}
       transition={{ type: "spring", stiffness: 300, damping: 22 }}
-      className="card group flex h-full flex-col overflow-hidden transition-colors hover:border-brand-500/50"
+      className="card card-glow group flex h-full flex-col overflow-hidden transition-colors hover:border-brand-500/50"
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-ink-700">
         {/* eslint-disable-next-line @next/next/no-img-element */}

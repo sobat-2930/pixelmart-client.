@@ -2,7 +2,7 @@
 
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import Swal from "sweetalert2";
 import toast from "react-hot-toast";
 import { Check, Link2, Upload, X } from "lucide-react";
@@ -32,7 +32,7 @@ const isHttpUrl = (value: string) => {
 };
 
 export default function RegisterForm() {
-  const router = useRouter();
+
   const searchParams = useSearchParams();
   const redirect = searchParams.get("redirect");
 
@@ -121,8 +121,7 @@ export default function RegisterForm() {
       timerProgressBar: true,
     });
 
-    router.push(safeRedirect(redirect, "/dashboard/buyer"));
-    router.refresh();
+   window.location.assign(safeRedirect(redirect, "/dashboard/buyer"));
   };
 
   return (
@@ -187,8 +186,10 @@ export default function RegisterForm() {
             </button>
           </div>
 
-          {imageMode === "url" ? (
+          
+                     {imageMode === "url" ? (
             <Input
+              key="image-url"
               id="image"
               value={imageUrl}
               onChange={(e) => setImageUrl(e.target.value)}
@@ -197,6 +198,7 @@ export default function RegisterForm() {
             />
           ) : (
             <Input
+              key="image-file"
               id="image"
               type="file"
               accept="image/*"

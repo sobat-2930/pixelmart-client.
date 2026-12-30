@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import toast from "react-hot-toast";
 import { Input } from "@/components/ui/input";
 import FormField from "@/components/auth/FormField";
@@ -11,10 +11,8 @@ import GoogleButton from "@/components/auth/GoogleButton";
 import AuthShell from "@/components/auth/AuthShell";
 import { authClient } from "@/lib/auth-client";
 import { safeRedirect } from "@/lib/redirect";
-import type { Role } from "@/types";
 
 export default function LoginForm() {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const redirect = searchParams.get("redirect");
 
@@ -40,18 +38,25 @@ export default function LoginForm() {
     }
 
     setLoading(true);
-    const { error } = await authClient.signIn.email({ email: email.trim(), password });
-    if (error) {
-      toast.error(error.message || "Invalid email or password");
-      setLoading(false);
-      return;
-    }
+    try {
+      const { error } = await authClient.signIn.email({ email: email.trim(), password });
+      if (error) {
+        toast.error(error.message || "Invalid email or password");
+        setLoading(false);
+        return;
+      }
 
-    const session = await authClient.getSession();
-    const role = (session.data?.user.role as Role | undefined) ?? "buyer";
-    toast.success("Welcome back!");
-    router.push(safeRedirect(redirect, `/dashboard/${role}`));
-    router.refresh();
+      const session = await authClient.getSession();
+      const role = session.data?.user?.role;
+      const home = role === "admin" || role === "seller" || role === "buyer" ? `/dashboard/${role}` : "/dashboard";
+
+      toast.success("Welcome back!");
+      // Full navigation so the next page reads a fresh session from the cookie.
+      window.location.assign(safeRedirect(redirect, home));
+    } catch {
+      toast.error("Could not reach the server. Please try again.");
+      setLoading(false);
+    }
   };
 
   return (
