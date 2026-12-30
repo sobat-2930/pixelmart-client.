@@ -11,7 +11,7 @@ A multi-vendor marketplace where independent creators sell website templates, UI
 <br />
 
 [![Live Site](https://img.shields.io/badge/LIVE-SITE-7c5cff?style=for-the-badge&logo=vercel&logoColor=white)](https://pixelmart-client-beta.vercel.app)
-[![Server Repo](https://img.shields.io/badge/SERVER-REPOSITORY-c8f535?style=for-the-badge&logo=github&logoColor=black)](https://pixelmart-server-z07i.onrender.com)
+[![Server Repo](https://img.shields.io/badge/SERVER-REPOSITORY-c8f535?style=for-the-badge&logo=github&logoColor=black)](https://github.com/sobat-2930/pixelmart-server.)
 
 ![Next.js](https://img.shields.io/badge/Next.js-App_Router-000000?style=flat-square&logo=nextdotjs)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178c6?style=flat-square&logo=typescript&logoColor=white)
