@@ -30,7 +30,7 @@ const vercelOrigins = [
   process.env.VERCEL_BRANCH_URL,
 ]
   .filter((host): host is string => Boolean(host))
-  .map((host) => `https://${host}`);
+  .map((host) => `https://${host.trim()}`);
 
 const trustedOrigins = Array.from(
   new Set(
@@ -38,6 +38,8 @@ const trustedOrigins = Array.from(
       clean(process.env.BETTER_AUTH_URL),
       clean(process.env.NEXT_PUBLIC_APP_URL),
       ...vercelOrigins,
+      ...(process.env.TRUSTED_ORIGINS?.split(",").map((item) => clean(item)) ?? []),
+      "https://pixelmart-client-beta.vercel.app",
       "http://localhost:3000",
       "http://localhost:3001",
     ].filter((origin): origin is string => Boolean(origin)),
